@@ -3,6 +3,7 @@ import requests
 import datetime
 import json
 from typing import List, Union
+from millify import millify
 
 class PublishedFile:
     def __init__(self, id: str) -> None:
@@ -33,7 +34,7 @@ class PublishedFile:
             data = {
                 "schemaVersion": 1,
                 "label": title,
-                "message": f"{value:,}",
+                "message": millify(value),
                 "color": color,
                 }
         else:
