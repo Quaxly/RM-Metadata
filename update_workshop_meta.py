@@ -5,14 +5,12 @@ import json
 from typing import List, Union
 
 class PublishedFile:
-    def __init__(self, map_link: str) -> None:
+    def __init__(self, id: str) -> None:
 
         if "STEAM_API_KEY" not in os.environ:
             raise ValueError("Missing Steam API Key!")
 
-        self.map_link = map_link
-        self.id = map_link.split("id=").pop().split("&")[0];
-
+        self.id = id
         self.data = self._workshop_file_info(self.id, os.getenv("STEAM_API_KEY"))
 
         self.make_badge("Subscribers", self.get_subscriptions(), "brightgreen", True)
@@ -20,7 +18,6 @@ class PublishedFile:
 
     def _workshop_file_info(self, id: str, key: str) -> dict:
         url = f"https://api.steampowered.com/IPublishedFileService/GetDetails/v1/?publishedfileids[0]={id}&key={key.strip()}"
-        print(url)
         data = self._send_request(url)
         
         if len(data) == 0:
@@ -74,7 +71,9 @@ class PublishedFile:
 
 def main() -> int:
 
-    rain_meadow = PublishedFile("id=3388224007")
+    workshop_files = [
+        PublishedFile("3388224007"),
+    ]
 
     return 0
 
