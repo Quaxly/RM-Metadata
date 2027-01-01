@@ -15,8 +15,8 @@ class PublishedFile:
 
         self.data = self._workshop_file_info(self.id, os.getenv("STEAM_API_KEY"))
 
-        self.make_badge("Subscribers", self.get_subscriptions(), "brightgreen")
-        self.make_badge("Favorites", self.get_favorited(), "gold")
+        self.make_badge("Subscribers", self.get_subscriptions(), "brightgreen", True)
+        self.make_badge("Favorites", self.get_favorited(), "gold", True)
 
     def _workshop_file_info(self, id: str, key: str) -> dict:
         url = f"https://api.steampowered.com/IPublishedFileService/GetDetails/v1/?publishedfileids[0]={id}&key={key.strip()}"
@@ -30,14 +30,22 @@ class PublishedFile:
             raise ValueError("Response body was empty!")
         return data
 
-    def make_badge(self, title: str, value: str, color: str) -> None:
+    def make_badge(self, title: str, value: str, color: str, numberValue: bool) -> None:
         path = f"badges/{self.get_formatted_title()}_{title}.json"
-        data = {
-            "schemaVersion": 1,
-            "label": title,
-            "message": value,
-            "color": color,
-            }
+        if (numberValue):
+            data = {
+                "schemaVersion": 1,
+                "label": title,
+                "message": f"{value:,}",
+                "color": color,
+                }
+        else:
+            data = {
+                "schemaVersion": 1,
+                "label": title,
+                "message": value,
+                "color": color,
+                }
         
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
