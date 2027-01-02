@@ -34,7 +34,7 @@ class PublishedFile:
             data = {
                 "schemaVersion": 1,
                 "label": title,
-                "message": millify(value),
+                "message": millify(value, precision=2),
                 "color": color,
                 }
         else:
